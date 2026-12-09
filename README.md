@@ -8,3 +8,11 @@
 - I've got to revive The Engine ASAP
 - Tommorow: Wakeup at 03.45; 30 Push Ups; Wudhu; Tahajjud; Fajr at Masjid; 10k steps. 
 - Keep Moving Forward.
+
+## 2026-12-09 
+- I need to optimize my circadian rythm
+- Should I fix this "night owl" tho (?)
+- Forcing myself hitting the sunlight in the morning could work to start the momentum engine earlier
+- Warm light (yellow) are much more optimize for deep focus study / work than white "normal" light
+- The time is ticking, it's getting closer and closer
+- Armoured in Faith, Shield by Devotion, Armed with purity of Purpose. 
