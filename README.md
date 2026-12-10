@@ -16,3 +16,17 @@
 - Warm light (yellow) are much more optimize for deep focus study / work than white "normal" light
 - The time is ticking, it's getting closer and closer
 - Armoured in Faith, Shield by Devotion, Armed with purity of Purpose. 
+
+## 2026-12-10
+### 11-point list for why you might feel “down”:
+- Missing Fajar
+- No Qur’an
+- No dhikr
+- No sunlight
+- Bad sleep
+- No walks
+- Processed food
+- Doom-scrolling on your phone
+- Isolation from your loved ones
+- Not keeping good company
+- Zero purpose beyond this Dunya
