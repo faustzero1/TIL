@@ -30,3 +30,15 @@
 - Isolation from your loved ones
 - Not keeping good company
 - Zero purpose beyond this Dunya
+
+## 2026-12-11
+### Time anchoring & place anchoring
+- Time anchoring: tie a task to a fixed point in the day, not to an hour count
+- "Before Dzuhur" hits harder than "within 4 hours". 5 prayers = 5 built-in checkpoints every day
+- Place anchoring: tie a mode to a place, so arriving there = switching on
+- Gym = train. Masjid = reset. Café = solo focus.
+- Bed should be for sleep only, no scrolling (?)
+- Stack both: same place + same time = no willpower needed to start
+- Formula: After [prayer], at [place], I do [one small task]
+- e.g. After Ashar, at my desk: 1 TIL commit
+- Keep Moving Forward.
