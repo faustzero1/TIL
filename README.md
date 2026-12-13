@@ -46,3 +46,15 @@
 ## 2026-12-12
 - If I can **Breath** I can **Think**
 - If I can Think I can **Win**
+
+## 2026-12-13
+### From Repo to Reputation (webinar notes)
+- Joined Webinar Series #147 "Programmer Ngonten" tonight
+- The loop: need experience to get a job, need a job to get experience
+- Public OSS contributions get noticed more. A merged PR means someone you can't fake reviewed your code
+- Personal projects count, as long as I can defend the skill behind them in an interview
+- A portfolio won't beat the ATS filter, but it works in front of a human. So meet more humans than filters
+- Things like "Linux kernel" is endgame, not step one. Start with Alpine aports: my daily driver, real review, my niche
+- Freelance 2019–2022 is real experience. Frame it, don't hide it
+- Tomorrow: find 1 outdated package or newcomer issue in aports before Dzuhur
+- Keep Moving Forward.
