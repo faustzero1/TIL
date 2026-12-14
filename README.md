@@ -58,3 +58,24 @@
 - Freelance 2019–2022 is real experience. Frame it, don't hide it
 - Tomorrow: find 1 outdated package or newcomer issue in aports before Dzuhur
 - Keep Moving Forward.
+
+## 2026-12-14
+### Certs: proof vs paper
+- BNSP proves compliance, not skill. It ticks boxes for gov/BUMN/tenders; remote/global recruiters don't read it
+- Anthropic Academy teaches Claude (AI fluency, API, Claude Code, MCP), not Linux/Bash/networking. Real fundamentals = HTB Academy + building CRC
+- Google/IBM cyber certs: low weight with recruiters, but some map to PG credits. so their value depends on where I use them
+- Cert freeze still on. Shipped projects > badges
+
+### LinkedIn hygiene
+- Cert link: use the Credly URL (one-click verify) and put the AWS validation number in Credential ID, so there are 2 ways to verify
+- Duolingo Score ≠ Duolingo English Test (DET). App mapping: 60–79 early B1, 100–114 early B2, 115–129 high B2
+- My 60 was low because I hadn't been grinding. The Jump here tests took it to 121 in ~40 min
+- Malay goes on LinkedIn at my real level. If I overclaim one skill, recruiters start doubting the rest
+- False friends (same word, different meaning in ID vs MY): kereta = car, percuma = free, seronok = fun, budak = kid
+
+### Git storage limits
+- GitHub: warning at 50 MiB/file, hard block at 100 MiB, keep repos under 1 GB
+- Codeberg: 750 MiB of git storage per account, not per repo. Over quota, every push gets blocked, including history rewrites. Clean up before the limit
+- Simple Rule: git for text, releases for binaries
+
+- Keep Moving Forward.
