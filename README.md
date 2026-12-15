@@ -79,3 +79,47 @@
 - Simple Rule: git for text, releases for binaries
 
 - Keep Moving Forward.
+
+## 2026-12-15
+### ssh-agent without systemd
+- Git asked for my passphrase on every push because no agent was holding the key. On Alpine + OpenRC, nothing starts one for me
+- Fix: `AddKeysToAgent yes` in `~/.ssh/config` + start the agent in `.xinitrc` before dwm. One passphrase per X session
+- tmux panes only see the agent if the tmux server started after it
+- Keep the passphrase on the key. The agent gives the same speed and the key stays protected
+
+### X11 auth in distrobox
+- GUI app died with `Invalid MIT-MAGIC-COOKIE-1 key`. The dbus and Fontconfig errors around it were noise
+- Root cause: I renamed the host (fz1 -> x13). The box kept its old hostname and sent a stale cookie from `~/.Xauthority`
+- Fix: `xhost +si:localuser:$USER`. Only my user gets in; plain `xhost +` opens X to everyone
+- The cookie hex is a session key. Never paste it anywhere
+
+### Bluetooth on Alpine
+- `a2dp-sink profile connect failed: Protocol not available` = PipeWire's Bluetooth module wasn't loaded (I installed it while PipeWire was already running)
+- A reboot fixed it. Log timestamps showed `ControllerMode = bredr` did nothing, and it disables Bluetooth LE, so revert it
+- When 2 changes happen before a fix, the log timestamps tell me which one worked
+- `bluetuith` > `bluetoothctl`: same job, no scan spam
+
+### How storage holds a bit
+- HDD: the write head flips the magnetic direction of grains on the platter
+- NAND: high voltage pushes electrons through an oxide layer into a trap. Trapped = 0, empty = 1
+- NAND erases a whole block at a time, so SSDs write somewhere new and clean up later (GC + TRIM). Run `fstrim -av` now and then
+- Every program/erase cycle wears the oxide. More bits per cell = fewer cycles (SLC ~100k, QLC ~1k)
+- DRAM leaks within milliseconds, gets refreshed about every 64 ms, and loses everything without power
+
+### Telegram + privacy
+- Slow uploads on a free account come from a server-side throttle after the monthly quota, or from the app transcoding video first. Send as File to skip compression
+- Speedtest uses many parallel connections; Telegram uploads to one data center. A good speedtest says nothing about Telegram speed
+- Cloud chats aren't E2E
+- Architecture > jurisdiction: an app that stores no user ID has nothing to hand over (SimpleX Chat would be the best for "The Most Private Chat App" as I ever known at this day written)
+
+### Workspace
+- Correction to 12-09: warm light (2700-3000K) relaxes me. For focus, the desk needs neutral 4000-5000K. Warm stays for ambience and night
+- Command position: desk off the wall, back to the corner, eyes on the door. My brain stops checking behind me
+- Light my face from the front, or I look dark on camera
+- Fix the damp spot on the ceiling before spending on aesthetics
+
+### Minimum dose
+- Bad day: 1 Duolingo lesson, 1 IELTS cue card out loud. Never zero, no guilt
+- Book IELTS after 2 Sunday mocks in a row hit 7.5. Mock scores pick the date
+
+- Keep Moving Forward.
