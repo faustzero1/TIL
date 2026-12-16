@@ -123,3 +123,47 @@
 - Book IELTS after 2 Sunday mocks in a row hit 7.5. Mock scores pick the date
 
 - Keep Moving Forward.
+
+## 2026-12-16
+### Podman on OpenRC: stale namespace
+- distrobox audio died: inside the box, `/run/user/1000` was empty and owned by 65534
+- Root cause: rootless podman's pause process holds one mount namespace for every box. It got created before the tmpfs landed on `/run/user/1000`, and OpenRC keeps mounts private, so the box never saw it
+- Restarting the box changes nothing. `podman system migrate` kills the pause process, and the next podman call builds a fresh namespace
+- Proof trick: compare inodes from both sides. Host said 1 (tmpfs root), box said 2234 (the empty dir underneath)
+
+### RustDesk on musl
+- RustDesk ships glibc builds only (.deb, .rpm, AppImage). On Alpine it lives in a Debian distrobox
+- `startx` from a TTY leaves `XDG_SESSION_TYPE=tty`, so RustDesk shows `Unsupported display server tty, x11 expected`
+- Fix: `export XDG_SESSION_TYPE=x11` in `.xinitrc` before dwm. X was fine the whole time (`DISPLAY=:0`)
+- Check what the app actually reads before installing a display manager
+
+### gh token scopes
+- `gh auth refresh -r <scope>` mints a new token. The old one stays alive on GitHub until I revoke it
+- Authorized OAuth Apps shows the combined scopes of every live gh token
+- Least privilege: add `delete_repo`, run the job, remove it, revoke the old tokens
+- Bulk delete: dry-run loop first (`echo` only), real loop second
+
+### TrackPoint on the X13
+- Elan stick: weak raw signal + conservative libinput defaults = slow cursor
+- Range: libinput quirk `AttrTrackpointMultiplier` (1.5 to 2.5 for Elan). Feel: `AccelProfile adaptive` + `AccelSpeed`
+- Test live with `xinput set-prop` before writing any config
+- Quirks aren't a stable libinput API. Recheck after big upgrades
+
+### Publishing
+- The original post lives on faustzero.one. Cross-post to dev.to with `canonical_url` so my site keeps the SEO credit
+- Medium barely shows new accounts; reach comes from publications. Add it after 5-10 posts
+- Unpaid writing on the CV: Technical Writer (Independent), self-employed. "Writer at dev.to" reads like Forem pays me
+- AI-text tells: generic "now that AI..." opener, "X alone isn't enough", lists of 3 abstract nouns, a neat moral at the end, zero specifics. Fix: one real story or number
+
+### Learning stack
+- HTB Academy = main source for Linux, networking, Bash, Python and CPTS. Cloud stays on CRC + Cantrill + Skill Builder
+- Skill assessments without walkthroughs. Stuck = break, then retry
+- Exam method: official practice exam for a raw score, AI turns the weak domains into a study path + quiz, retake. 700+ = ready
+
+### Money, tax, visas
+- Frugal ≠ cheap. Spend low on bloat, high on growth, never cut maintenance (sleep, salat, real food)
+- Filter: does it make me stronger, keep me running, or feel good for 20 minutes?
+- Kuwait's 0% income tax only works if I live there. As an Indonesian tax resident, my worldwide income gets taxed. Target remote-first companies that pay in USD
+- In APAC the degree is the visa key (Japan Engineer visa; Australia's no-degree route needs 8 yrs of experience). AAS and CYBERSURE both need an S1 too. Purdue unlocks all of it
+
+- Keep Moving Forward.
