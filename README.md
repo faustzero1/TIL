@@ -167,3 +167,45 @@
 - In APAC the degree is the visa key (Japan Engineer visa; Australia's no-degree route needs 8 yrs of experience). AAS and CYBERSURE both need an S1 too. Purdue unlocks all of it
 
 - Keep Moving Forward.
+
+## 2026-12-17
+
+### My distrobox broke because I renamed my laptop
+- Metrolist (YouTube Music client, glibc AppImage) runs in my Arch box on Alpine. Tonight it wouldn't open
+- Proof test inside the box: `hostname`, `xauth list`, `xdpyinfo`
+- The box still had the old hostname. It got created before I renamed the host
+- So the box looked up a cookie for a hostname the X server doesn't use anymore: `Invalid MIT-MAGIC-COOKIE-1 key`
+- Fix on the host: `xhost +si:localuser:$USER`, in `.xinitrc` before `exec dwm`, with a comment saying why
+- Not `xhost +`. That opens X to everyone
+- Then the app opened with no sound. Different bug, fixed too, longer story
+- Lesson: distrobox boxes don't follow the host when you rename it (?)
+
+### git apply is not a commit
+- Applied a patch to my site, switched back to main, deleted the branch. The local preview still showed the old look
+- `git apply` only touches the working tree. Uncommitted changes come with me on `git switch`
+- `git branch -D` only deletes the name. The files stay
+- Run `git status` before switching branches
+
+### musl vs glibc, again
+- Most .deb and AppImage builds want glibc. Alpine is musl
+- A Debian or Arch box in distrobox is the clean way. Flatpak works too, but the runtime is huge
+
+### TrackPoint
+- My stick has no `sensitivity` file in sysfs, so the kernel gives me nothing to tune
+- The real knob is libinput: `AttrTrackpointMultiplier` in a quirks file, then AccelSpeed in xorg.conf.d
+- Goal: hands stay on the laptop, no mouse
+
+### HTTPS is the envelope, not the person
+- HTTP is a postcard. Anyone on the path (café WiFi, ISP, someone ARP spoofing the LAN) can read it, change it, or pretend to be the server
+- The padlock means the line is encrypted and the cert checks out. Phishing sites get free certs too
+- Try later: `tcpdump -A port 80` vs 443 on my own LAN
+
+### Freelance
+- Fixed price with no maintenance clause = fixing it for free next week
+- Read the hidden maintenance cost before the budget
+
+### Shipped
+- Published my original FaustZero.One design system as an AGPL repo, live on design.faustzero.one
+- Compared it to a stricter, cleaner version. Kept mine. It has more soul
+
+- Keep Moving Forward.
