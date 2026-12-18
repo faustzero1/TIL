@@ -208,4 +208,49 @@
 - Published my original FaustZero.One design system as an AGPL repo, live on design.faustzero.one
 - Compared it to a stricter, cleaner version. Kept mine. It has more soul
 
+## 2026-12-18
+
+### dmenu can't see inside a box
+- Apps installed in my Debian distrobox didn't show up in dmenu
+- `dmenu_run` only reads the host `$PATH`. The binary lives in the container, so the host never sees it
+- Fix, run inside the box: `distrobox-export --bin /usr/bin/<app> --export-path ~/.local/bin`. That creates a small wrapper on the host that enters the box for me
+- `--app` makes a `.desktop` file instead. dmenu doesn't read those
+- `~/.local/bin` has to be in PATH from `~/.profile`, not `.ashrc`. dwm gets its env from login, not from my interactive shell
+- Stale list? `rm ~/.cache/dmenu_run`
+- No more st, distrobox enter, then type the app name. One dmenu keystroke
+
+### apt update is not apt install
+- `apt update <file>.deb` installs nothing. It only refreshes the package lists
+- Local file: `apt install ./<file>.deb`. The `./` tells apt it's a file, not a package name
+
+### slstatus WiFi died
+- The WiFi signal in my bar broke after kernel 7.3
+- Workaround: read the signal from `iw dev wlan0 link` with awk. Back to showing a percentage
+- Real fix belongs upstream. Maybe my first patch to suckless (?)
+
+### Session cookies are passwords
+- Most unofficial download CLIs want your login cookie
+- That cookie means full access to your account. Whoever has it is logged in as you
+- Read the whole script first, run it in a container, use a throwaway account. Leaked? Log out of every session
+
+### Hacker News
+- Y Combinator (startup accelerator) runs it
+- The title opens the external link. The "N comments" link is the actual discussion, and that's where the value is
+- The domain next to the title tells you where you're going before you click
+
+### FOSS video
+- PeerTube = self-hosted, federated YouTube. Has live streaming. Monetization only through plugins or donation links
+- Owncast = self-hosted Twitch, one streamer per server
+
+### Friday
+- Al-Kahfi: the window runs from Maghrib Thursday to Maghrib Friday. Fine to split it into 2 sittings
+
+### Lore
+- Dune (1965) came before 40k (1987). The Navigators, the AI ban and the God Emperor all come from Dune
+- Warp = Immaterium. Same place, different names
+
 - Keep Moving Forward.
+
+- Keep Moving Forward.
+
+
