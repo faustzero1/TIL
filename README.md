@@ -61,84 +61,82 @@
 
 ## 2026-12-14
 ### Certs: proof vs paper
-- BNSP proves compliance, not skill. It ticks boxes for gov/BUMN/tenders; remote/global recruiters don't read it
-- Anthropic Academy teaches Claude (AI fluency, API, Claude Code, MCP), not Linux/Bash/networking. Real fundamentals = HTB Academy + building CRC
-- Google/IBM cyber certs: low weight with recruiters, but some map to PG credits. so their value depends on where I use them
-- Cert freeze still on. Shipped projects > badges
+- BNSP = proof of compliance, not skill. Good for gov/BUMN/tenders, but remote/global recruiters don't even read it
+- Anthropic Academy teaches Claude stuff (AI fluency, API, Claude Code, MCP), not Linux/Bash/networking. My real fundamentals = HTB Academy + building CRC
+- Google/IBM cyber certs: low weight for recruiters, but some can count as transfer credit later. So the value depends on where I use them (?)
+- Cert freeze still ON. Shipped projects > badges
 
 ### LinkedIn hygiene
-- Cert link: use the Credly URL (one-click verify) and put the AWS validation number in Credential ID, so there are 2 ways to verify
-- Duolingo Score ≠ Duolingo English Test (DET). App mapping: 60–79 early B1, 100–114 early B2, 115–129 high B2
-- My 60 was low because I hadn't been grinding. The Jump here tests took it to 121 in ~40 min
-- Malay goes on LinkedIn at my real level. If I overclaim one skill, recruiters start doubting the rest
-- False friends (same word, different meaning in ID vs MY): kereta = car, percuma = free, seronok = fun, budak = kid
+- Cert link: use the Credly URL (one click verify) + put the AWS validation number in Credential ID. 2 ways to verify
+- Duolingo Score ≠ Duolingo English Test (DET), not the same thing. App mapping: 60-79 early B1, 100-114 early B2, 115-129 high B2
+- My 60 was low because I wasn't grinding. Did the Jump here tests and it went to 121 in ~40 min
+- Malay goes on LinkedIn at my real level. Overclaim 1 skill and recruiters start doubting the rest
+- False friends ID vs MY (same word, different meaning): kereta = car, percuma = free, seronok = fun, budak = kid
 
 ### Git storage limits
-- GitHub: warning at 50 MiB/file, hard block at 100 MiB, keep repos under 1 GB
-- Codeberg: 750 MiB of git storage per account, not per repo. Over quota, every push gets blocked, including history rewrites. Clean up before the limit
-- Simple Rule: git for text, releases for binaries
-
+- GitHub: warning at 50 MiB per file, hard block at 100 MiB, keep the repo under 1 GB
+- Codeberg: 750 MiB of git storage per account, not per repo. Over quota = every push blocked, even history rewrites. Clean up before hitting it
+- Simple rule: git for text, releases for binaries
 - Keep Moving Forward.
 
 ## 2026-12-15
 ### ssh-agent without systemd
-- Git asked for my passphrase on every push because no agent was holding the key. On Alpine + OpenRC, nothing starts one for me
-- Fix: `AddKeysToAgent yes` in `~/.ssh/config` + start the agent in `.xinitrc` before dwm. One passphrase per X session
+- Git kept asking my passphrase on every push. No agent was holding the key, and on Alpine + OpenRC nothing starts one for me
+- Fix: `AddKeysToAgent yes` in `~/.ssh/config` + start the agent in `.xinitrc` before dwm. 1 passphrase per X session
 - tmux panes only see the agent if the tmux server started after it
-- Keep the passphrase on the key. The agent gives the same speed and the key stays protected
+- Still keep the passphrase on the key. Agent = same speed, and the key stays protected
 
 ### X11 auth in distrobox
-- GUI app died with `Invalid MIT-MAGIC-COOKIE-1 key`. The dbus and Fontconfig errors around it were noise
-- Root cause: I renamed the host (fz1 -> x13). The box kept its old hostname and sent a stale cookie from `~/.Xauthority`
-- Fix: `xhost +si:localuser:$USER`. Only my user gets in; plain `xhost +` opens X to everyone
+- GUI app in my box died with `Invalid MIT-MAGIC-COOKIE-1 key`. The dbus and Fontconfig errors around it were just noise
+- Root cause: I renamed my laptop. The box kept the old hostname and sent a stale cookie from `~/.Xauthority`
+- Fix: `xhost +si:localuser:$USER`. Only my user gets in. Plain `xhost +` opens X to everyone
 - The cookie hex is a session key. Never paste it anywhere
 
 ### Bluetooth on Alpine
-- `a2dp-sink profile connect failed: Protocol not available` = PipeWire's Bluetooth module wasn't loaded (I installed it while PipeWire was already running)
-- A reboot fixed it. Log timestamps showed `ControllerMode = bredr` did nothing, and it disables Bluetooth LE, so revert it
-- When 2 changes happen before a fix, the log timestamps tell me which one worked
-- `bluetuith` > `bluetoothctl`: same job, no scan spam
+- `a2dp-sink profile connect failed: Protocol not available` = PipeWire's Bluetooth module wasn't loaded. I installed it while PipeWire was already running
+- A reboot fixed it. Log timestamps showed `ControllerMode = bredr` did nothing, and it kills Bluetooth LE too, so revert it
+- 2 changes before 1 fix? The log timestamps tell which one actually worked
+- `bluetuith` > `bluetoothctl`. Same job, no scan spam
 
 ### How storage holds a bit
 - HDD: the write head flips the magnetic direction of grains on the platter
 - NAND: high voltage pushes electrons through an oxide layer into a trap. Trapped = 0, empty = 1
-- NAND erases a whole block at a time, so SSDs write somewhere new and clean up later (GC + TRIM). Run `fstrim -av` now and then
+- NAND erases a whole block at once, so the SSD writes somewhere new and cleans up later (GC + TRIM). Run `fstrim -av` once in a while
 - Every program/erase cycle wears the oxide. More bits per cell = fewer cycles (SLC ~100k, QLC ~1k)
-- DRAM leaks within milliseconds, gets refreshed about every 64 ms, and loses everything without power
+- DRAM leaks in milliseconds, gets refreshed about every 64 ms, and loses everything without power
 
 ### Telegram + privacy
-- Slow uploads on a free account come from a server-side throttle after the monthly quota, or from the app transcoding video first. Send as File to skip compression
-- Speedtest uses many parallel connections; Telegram uploads to one data center. A good speedtest says nothing about Telegram speed
+- Slow uploads on a free account = server-side throttle after the monthly quota, or the app transcoding the video first. Send as File to skip the compression
+- Speedtest uses many parallel connections, Telegram uploads to 1 data center. A good speedtest says nothing about Telegram speed
 - Cloud chats aren't E2E
 - Architecture > jurisdiction: an app that stores no user ID has nothing to hand over (SimpleX Chat would be the best for "The Most Private Chat App" as I ever known at this day written)
 
 ### Workspace
-- Correction to 12-09: warm light (2700-3000K) relaxes me. For focus, the desk needs neutral 4000-5000K. Warm stays for ambience and night
+- Correction to 12-09: warm light (2700-3000K) relaxes me. For focus the desk needs neutral 4000-5000K. Warm stays for ambience and night
 - Command position: desk off the wall, back to the corner, eyes on the door. My brain stops checking behind me
 - Light my face from the front, or I look dark on camera
-- Fix the damp spot on the ceiling before spending on aesthetics
+- Fix the damp spot on the ceiling first, aesthetics later
 
 ### Minimum dose
-- Bad day: 1 Duolingo lesson, 1 IELTS cue card out loud. Never zero, no guilt
-- Book IELTS after 2 Sunday mocks in a row hit 7.5. Mock scores pick the date
-
+- Bad day = 1 Duolingo lesson + 1 IELTS cue card out loud. Never zero, no guilt
+- Book IELTS after 2 Sunday mocks in a row hit 7.5. Let the mock scores pick the date
 - Keep Moving Forward.
 
 ## 2026-12-16
 ### Podman on OpenRC: stale namespace
-- distrobox audio died: inside the box, `/run/user/1000` was empty and owned by 65534
-- Root cause: rootless podman's pause process holds one mount namespace for every box. It got created before the tmpfs landed on `/run/user/1000`, and OpenRC keeps mounts private, so the box never saw it
-- Restarting the box changes nothing. `podman system migrate` kills the pause process, and the next podman call builds a fresh namespace
+- distrobox audio died. Inside the box `/run/user/1000` was empty and owned by 65534
+- Root cause: rootless podman's pause process holds 1 mount namespace for every box. It got created before the tmpfs landed on `/run/user/1000`, and OpenRC keeps mounts private, so the box never saw it
+- Restarting the box does nothing. `podman system migrate` kills the pause process, and the next podman call builds a fresh namespace
 - Proof trick: compare inodes from both sides. Host said 1 (tmpfs root), box said 2234 (the empty dir underneath)
 
 ### RustDesk on musl
-- RustDesk ships glibc builds only (.deb, .rpm, AppImage). On Alpine it lives in a Debian distrobox
-- `startx` from a TTY leaves `XDG_SESSION_TYPE=tty`, so RustDesk shows `Unsupported display server tty, x11 expected`
+- RustDesk ships glibc builds only (.deb, .rpm, AppImage). On Alpine it lives in a Debian box
+- `startx` from a TTY leaves `XDG_SESSION_TYPE=tty`, so RustDesk says `Unsupported display server tty, x11 expected`
 - Fix: `export XDG_SESSION_TYPE=x11` in `.xinitrc` before dwm. X was fine the whole time (`DISPLAY=:0`)
-- Check what the app actually reads before installing a display manager
+- Check what the app actually reads before installing a whole display manager
 
 ### gh token scopes
-- `gh auth refresh -r <scope>` mints a new token. The old one stays alive on GitHub until I revoke it
+- `gh auth refresh -r <scope>` mints a NEW token. The old one stays alive on GitHub until I revoke it
 - Authorized OAuth Apps shows the combined scopes of every live gh token
 - Least privilege: add `delete_repo`, run the job, remove it, revoke the old tokens
 - Bulk delete: dry-run loop first (`echo` only), real loop second
@@ -146,58 +144,48 @@
 ### TrackPoint on the X13
 - Elan stick: weak raw signal + conservative libinput defaults = slow cursor
 - Range: libinput quirk `AttrTrackpointMultiplier` (1.5 to 2.5 for Elan). Feel: `AccelProfile adaptive` + `AccelSpeed`
-- Test live with `xinput set-prop` before writing any config
+- Test live with `xinput set-prop` first, write the config after
 - Quirks aren't a stable libinput API. Recheck after big upgrades
 
 ### Publishing
 - The original post lives on faustzero.one. Cross-post to dev.to with `canonical_url` so my site keeps the SEO credit
-- Medium barely shows new accounts; reach comes from publications. Add it after 5-10 posts
-- Unpaid writing on the CV: Technical Writer (Independent), self-employed. "Writer at dev.to" reads like Forem pays me
-- AI-text tells: generic "now that AI..." opener, "X alone isn't enough", lists of 3 abstract nouns, a neat moral at the end, zero specifics. Fix: one real story or number
+- Medium barely shows new accounts, the reach comes from publications. Add it after 5-10 posts
+- Unpaid writing on the CV = Technical Writer (Independent), self-employed. "Writer at dev.to" reads like Forem pays me
+- AI-text tells: generic "now that AI..." opener, "X alone isn't enough", lists of 3 abstract nouns, a neat moral at the end, zero specifics. Fix: 1 real story or number
 
 ### Learning stack
 - HTB Academy = main source for Linux, networking, Bash, Python and CPTS. Cloud stays on CRC + Cantrill + Skill Builder
 - Skill assessments without walkthroughs. Stuck = break, then retry
 - Exam method: official practice exam for a raw score, AI turns the weak domains into a study path + quiz, retake. 700+ = ready
 
-### Money, tax, visas
+### Money & tax
 - Frugal ≠ cheap. Spend low on bloat, high on growth, never cut maintenance (sleep, salat, real food)
-- Filter: does it make me stronger, keep me running, or feel good for 20 minutes?
-- Kuwait's 0% income tax only works if I live there. As an Indonesian tax resident, my worldwide income gets taxed. Target remote-first companies that pay in USD
-- In APAC the degree is the visa key (Japan Engineer visa; Australia's no-degree route needs 8 yrs of experience). AAS and CYBERSURE both need an S1 too. Purdue unlocks all of it
-
+- Filter: does it make me stronger, keep me running, or just feel good for 20 minutes?
+- 0% income tax countries only work if I actually live there. As an Indonesian tax resident my worldwide income gets taxed anyway. So target remote-first companies that pay in USD
+- In a lot of APAC the degree is the visa key (e.g. Japan's Engineer visa, Australia's no-degree route needs 8 yrs of experience)
 - Keep Moving Forward.
 
 ## 2026-12-17
-
-### My distrobox broke because I renamed my laptop
-- Metrolist (YouTube Music client, glibc AppImage) runs in my Arch box on Alpine. Tonight it wouldn't open
-- Proof test inside the box: `hostname`, `xauth list`, `xdpyinfo`
-- The box still had the old hostname. It got created before I renamed the host
-- So the box looked up a cookie for a hostname the X server doesn't use anymore: `Invalid MIT-MAGIC-COOKIE-1 key`
-- Fix on the host: `xhost +si:localuser:$USER`, in `.xinitrc` before `exec dwm`, with a comment saying why
-- Not `xhost +`. That opens X to everyone
-- Then the app opened with no sound. Different bug, fixed too, longer story
+### Proof for the 12-15 X11 thing
+- Reproduced it with Metrolist (YouTube Music client, glibc AppImage) in my Arch box
+- Inside the box: `hostname` = still the old name, `xauth list` = the old name's cookie still sitting there, `xdpyinfo` = `Invalid MIT-MAGIC-COOKIE-1 key`
+- So the theory was right, not just "the fix works"
+- Moved `xhost +si:localuser:$USER` into `.xinitrc` before `exec dwm`, with a comment saying why
 - Lesson: distrobox boxes don't follow the host when you rename it (?)
 
 ### git apply is not a commit
 - Applied a patch to my site, switched back to main, deleted the branch. The local preview still showed the old look
 - `git apply` only touches the working tree. Uncommitted changes come with me on `git switch`
 - `git branch -D` only deletes the name. The files stay
-- Run `git status` before switching branches
+- `git status` before switching branches. Always
 
-### musl vs glibc, again
-- Most .deb and AppImage builds want glibc. Alpine is musl
-- A Debian or Arch box in distrobox is the clean way. Flatpak works too, but the runtime is huge
-
-### TrackPoint
-- My stick has no `sensitivity` file in sysfs, so the kernel gives me nothing to tune
-- The real knob is libinput: `AttrTrackpointMultiplier` in a quirks file, then AccelSpeed in xorg.conf.d
-- Goal: hands stay on the laptop, no mouse
+### TrackPoint, again
+- Checked: my stick has no `sensitivity` file in sysfs, the kernel gives me nothing to tune
+- So the libinput quirk is the only real knob. Goal: hands stay on the laptop, no mouse
 
 ### HTTPS is the envelope, not the person
-- HTTP is a postcard. Anyone on the path (café WiFi, ISP, someone ARP spoofing the LAN) can read it, change it, or pretend to be the server
-- The padlock means the line is encrypted and the cert checks out. Phishing sites get free certs too
+- HTTP = postcard. Anyone on the path (café WiFi, ISP, someone ARP spoofing the LAN) can read it, change it, or pretend to be the server
+- The padlock = line is encrypted + cert checks out. That's it. Phishing sites get free certs too
 - Try later: `tcpdump -A port 80` vs 443 on my own LAN
 
 ### Freelance
@@ -207,40 +195,40 @@
 ### Shipped
 - Published my original FaustZero.One design system as an AGPL repo, live on design.faustzero.one
 - Compared it to a stricter, cleaner version. Kept mine. It has more soul
+- Keep Moving Forward.
 
 ## 2026-12-18
-
 ### dmenu can't see inside a box
-- Apps installed in my Debian distrobox didn't show up in dmenu
+- Apps in my Debian box didn't show up in dmenu
 - `dmenu_run` only reads the host `$PATH`. The binary lives in the container, so the host never sees it
-- Fix, run inside the box: `distrobox-export --bin /usr/bin/<app> --export-path ~/.local/bin`. That creates a small wrapper on the host that enters the box for me
+- Fix, inside the box: `distrobox-export --bin /usr/bin/<app> --export-path ~/.local/bin`. It makes a small wrapper on the host that enters the box for me
 - `--app` makes a `.desktop` file instead. dmenu doesn't read those
 - `~/.local/bin` has to be in PATH from `~/.profile`, not `.ashrc`. dwm gets its env from login, not from my interactive shell
 - Stale list? `rm ~/.cache/dmenu_run`
-- No more st, distrobox enter, then type the app name. One dmenu keystroke
+- No more st, distrobox enter, type the app name. 1 dmenu keystroke now
 
 ### apt update is not apt install
 - `apt update <file>.deb` installs nothing. It only refreshes the package lists
-- Local file: `apt install ./<file>.deb`. The `./` tells apt it's a file, not a package name
+- Local file = `apt install ./<file>.deb`. The `./` tells apt it's a file, not a package name
 
 ### slstatus WiFi died
 - The WiFi signal in my bar broke after kernel 7.3
-- Workaround: read the signal from `iw dev wlan0 link` with awk. Back to showing a percentage
+- Workaround: read the signal from `iw dev wlan0 link` with awk. Percentage is back
 - Real fix belongs upstream. Maybe my first patch to suckless (?)
 
 ### Session cookies are passwords
 - Most unofficial download CLIs want your login cookie
-- That cookie means full access to your account. Whoever has it is logged in as you
+- That cookie = full access to your account. Whoever has it is logged in as you
 - Read the whole script first, run it in a container, use a throwaway account. Leaked? Log out of every session
 
 ### Hacker News
 - Y Combinator (startup accelerator) runs it
-- The title opens the external link. The "N comments" link is the actual discussion, and that's where the value is
+- The title opens the external link. The "N comments" link is the actual discussion, that's where the value is
 - The domain next to the title tells you where you're going before you click
 
 ### FOSS video
 - PeerTube = self-hosted, federated YouTube. Has live streaming. Monetization only through plugins or donation links
-- Owncast = self-hosted Twitch, one streamer per server
+- Owncast = self-hosted Twitch, 1 streamer per server
 
 ### Friday
 - Al-Kahfi: the window runs from Maghrib Thursday to Maghrib Friday. Fine to split it into 2 sittings
@@ -248,9 +236,48 @@
 ### Lore
 - Dune (1965) came before 40k (1987). The Navigators, the AI ban and the God Emperor all come from Dune
 - Warp = Immaterium. Same place, different names
-
 - Keep Moving Forward.
 
+## 2026-12-19
+### `su` gave me root with no password
+- Typed `su` in st and got a root shell instantly. No password asked. Thought my opsec was dead
+- Root cause: root had an empty password (`root:::0:::::` in `/etc/shadow`). Probably skipped it during `setup-alpine` (?). busybox `su` doesn't ask when that field is empty
+- Same hole on the TTY: anyone holding my laptop could log in as root, no `su` needed
+- Fix: `doas passwd -l root`. `-l` LOCKS root, it doesn't set a password. So `su` now says `Authentication failure`, and that's the point
+- Admin stuff goes through doas now: `doas <cmd>`, `doas -s`, or `doas su -` for a clean root shell
+- 1 credential, no root login, everything in syslog
+- Check yours: `doas grep '^root:' /etc/shadow`
+
+### Reboot without doas
+- `loginctl reboot` / `loginctl poweroff` work as a normal user. elogind + polkit-elogind handle it
+- Check: `echo $XDG_SESSION_ID`. Not empty = good
+- No nopass rule in doas.conf needed. I just type it in dmenu
+
+### Crackling audio in my Arch box
+- Metrolist in the box crackled on some songs. RAM and CPU had nothing to do with it
+- Crackle = xrun: the buffer runs dry before it gets refilled
+- `pw-top`: ERR kept climbing only on 44100 Hz songs. 48000 Hz songs stayed clean
+- Bigger buffers (`PULSE_LATENCY_MSEC`, force-quantum 1024) didn't help. Forcing the rate to 44100 fixed 44.1k songs but broke the 48k ones
+- So the app underruns when the song rate ≠ the PipeWire graph rate
+- Fix I'm running: `default.clock.allowed-rates = [ 44100 48000 ]` in `~/.config/pipewire/pipewire.conf.d/`, restart PipeWire, the graph follows the song (?)
+- Lesson: read the numbers first, then touch the buffers
+
+### Line breaks in Markdown
+- `line\` at the end = `<br>`. I can see it, and editors won't delete it
+- 2 trailing spaces also work, but they're invisible. Neovim or a formatter can strip them without me noticing
+- New idea = blank line = new paragraph
+- `</br>` isn't real HTML, it's `<br>`. Browsers silently fix it, that's why I never noticed
+
+### Active Directory
+- Not "cloud" or "security". It's identity, and both sides touch it
+- Azure AD got renamed to Microsoft Entra ID
+- Identity is the new perimeter
+- My order: cloud IAM first (AWS IAM, roles, policies, federation). AD attacks = CTF side quest. Samba AD DC for a FOSS lab
+
+### Health psyops (the documented ones)
+- 1960s: the sugar industry paid Harvard researchers, and the blame moved to fat
+- Spot reduction isn't real. Crunches don't burn belly fat
+- Detox teas, alkaline water = grift
+- GMO safety = scientific consensus. Ultra-processed food is a different fight, don't bundle them
+- 3 questions for any claim: who profits? what's the evidence? is it selling something?
 - Keep Moving Forward.
-
-
