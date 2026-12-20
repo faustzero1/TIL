@@ -281,3 +281,47 @@
 - GMO safety = scientific consensus. Ultra-processed food is a different fight, don't bundle them
 - 3 questions for any claim: who profits? what's the evidence? is it selling something?
 - Keep Moving Forward.
+
+## 2026-12-20
+### Mister Download Manager on musl
+- Upstream ships no musl build, so I built it myself from source (Rust, 808 crates, ~19 min with fat LTO)
+- `RUSTFLAGS="-C target-feature=-crt-static"`, so it links dynamically against musl instead of going static
+- busybox ash has no brace expansion. `install foo.{a,b}` doesn't work, install files one by one
+- apk conflict (ada-libs, nodejs vs telegram-desktop) = my repos were still pinned to v3.24 while v3.25 was out. Fix `/etc/apk/repositories`, then `apk upgrade --available`
+- The yt-dlp it auto-downloads is glibc, so it dies with "no such file or directory". The file exists, the glibc loader doesn't. Pointed MDM at `/usr/bin/yt-dlp` from apk instead
+- Next: upstream issue + PR, then a fork that builds musl releases with Actions
+
+### Merging suckless upstream
+- Brought my dwm, dmenu and st forks up to upstream (dwm 6.8, dmenu 5.4, st 0.9.3)
+- Flow: `backup-pre-update` branch, fetch, merge, build, test. Never force push
+- Gotcha: no apostrophes inside the `sh -c '...'` block in `.xinitrc`. One `'` closes the quote early
+- Sanitize screenshots before posting (AWS IDs, WiFi names)
+
+### GPT 6.3 Astra vs Claude
+- Got ChatGPT Plus level again, mostly because I was tempted by GPT 6.3 Astra
+- My setup there isn't done yet, so it's not a fair fight (?)
+- Voice mode is really great tho. Feels so natural
+- Haven't really used Dots yet
+- Still comfortable with Claude: Opus 5.5 + Duet. Lots of people say Astra is better, but familiar tools + my own setup > hype
+- Duet = repeat/background stuff. Normal chat = focused work
+
+### Distro notes
+- Rolling = always updating (Alpine edge, Debian testing/unstable). Point = fixed releases (Alpine stable). Ubuntu has no official rolling branch
+- Gentoo compiles from source with USE flags, but it has an official binhost since late 2023, so not everything has to compile anymore
+- ChromeOS is built with Portage, Gentoo's package manager
+- Waydroid needs Wayland + binder in the kernel. On X11/dwm it runs inside a nested compositor (cage or weston) (?)
+
+### lz1
+- Alpine stays the base for now. Borrow ideas from Tiny Core, oasis, KISS and ChromeOS, don't fork any of them (?)
+- What I like about ChromeOS is how snappy it feels
+- Possible budget: boot < 10 s, idle RAM < 150 MB, ISO < 300 MB
+
+### Shipped / drafted
+- GitHub profile overhaul: new README, bio, pinned repos, cleaned up old repos
+- CRC chunk 1 drafted: S3 + CloudFront (OAC) + ACM
+- `aws login` needs aws-cli >= 2.32
+
+### Remote IT, Dec 2026
+- Seniority matters more than the job title
+- Remote share of software job posts keeps shrinking (30.8% in Aug 2026)
+- Keep Moving Forward.
