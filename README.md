@@ -395,4 +395,4 @@
 - settle in = stay, settle a bill = finish it, settle for = accept less
 - LK emiten = laporan keuangan of a listed company. Red flag: profit up, operating cash flow negative
 
-- Keep Moving Forward.
+Keep Moving Forward.
