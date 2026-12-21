@@ -325,3 +325,74 @@
 - Seniority matters more than the job title
 - Remote share of software job posts keeps shrinking (30.8% in Aug 2026)
 - Keep Moving Forward.
+
+## 2026-12-21
+
+### AI experience
+
+#### ChatGPT: a few days later
+
+- Came back to ChatGPT for GPT-6.3 Astra, somehow ended up enjoying GPT-6.2 Sol more
+- Astra is arguably superior in raw intelligence, but Sol Medium feels like the sweet spot for daily work. Even compared to Astra Low / Medium / High
+- Sol Instant is surprisingly enjoyable too. Fast, straight to the point, and unlimited without consuming the shared allowance
+- Intelligent UI is a big deal for my ADHD brain: colored labels, status badges, progress bars, interactive cards and sliders. All native inside the chat
+- Still prefer Claude Opus 5.5's writing style tho. More tactical, less verbose
+- Claude Artifacts also has the design system workflow I like. Haven't found a direct equivalent in ChatGPT yet
+
+#### Allowance
+
+- Sol Medium feels almost unlimited compared to the heavier models. Not literally unlimited, just much more efficient in my daily usage
+- OpenAI increased Astra 6.3's included usage to 3x compared to 6.2 Astra
+- Astra 6.3 feels more economical than the older Astra models, but compared to Opus 5.5 on a comparable $20 subscription? Pretty close so far
+- Opus 5.5 High somehow feels more expensive to use than it did around launch (?)
+- Still subjective. Haven't measured the actual allowance consumed per identical task
+
+#### Native multi-agent orchestration
+
+- Tested a hybrid setup: Sol Medium as root, Astra Medium as strategic planner, Sol Medium as executor
+- Real subagents, sequential handoff, native interactive UI in the final response. No HTML workaround
+- Also ran an identical-prompt benchmark with a separate blind evaluator: Sol Medium 47.5/50, Astra Medium 47/50
+- One prompt, practically a tie. Not proof that Sol is smarter
+- Explicit model overrides were accepted, but the actual backend model IDs still need verification through usage analytics or runtime traces
+- Agent self-report != runtime metadata
+- New approach: Sol by default, escalate to Astra when the task actually needs it (?)
+
+#### Voice mode
+
+- GPT Live: 9/10. Feels like talking to an actual person
+- Claude Voice: 7.5/10. Pretty good, but GPT feels more natural
+- Gemini Live: 3/10. Still sounds robotic to me, even on the Pro plan. Probably one of Gemini's biggest weaknesses
+- Free ChatGPT users can try the limited Live 1.2 Quip model before subscribing
+- Only a few days into this setup. Will see how it holds up after a few weeks of actual work
+
+### Self-check
+- Too much checking on my phone. Wasted my workout time window, need to get better next time
+- Last night's screen time: 10h 20m, and IG + Threads were ~4h of it. Set a 30 min limit on each, removed both from the home screen
+- Always bring a peci when I leave the house, or at least a cap. So I'm ready to pray outside / at the masjid
+
+### Workout log goes public
+- Started posting a daily workout log on my blog. Rest days count too
+- PR: ring pull-up, 9 reps
+- Before posting gym photos: check the EXIF, no GPS
+- `<img>` width + height have to be the real size. Wrong numbers = the browser reserves the wrong box and the page jumps when the photo loads
+- Check the real size with `file image.webp`, don't guess
+- Edited a published post? Add `Date-updated`
+
+### Who pushes as me
+- Any tool with push access can commit with my name in the author field. The author field is just text, anyone can type it
+- Signed commits + a ruleset that requires them = only my key makes a "Verified" commit
+- My rule now: AI gives me a patch, I apply and push it myself
+- Removing something from git history = git filter-repo + force push. Painful, so think before the first commit
+
+### Data center noise
+- Server rooms are loud, but the building holds the sound in
+- What neighbors actually hear is the outside gear: cooling units, fans, trafo, diesel gensets (especially during genset tests)
+- Normal dBA readings undercount low-frequency hum
+- If someone corrects me with data, say so in public. That builds credibility, it's not weakness
+
+### Small words
+- 1st POV = I (my story), 2nd = you (tutorials), 3rd = he/she/they (someone else's story). A blog can mix: "I" for the story, "you" for the steps
+- settle in = stay, settle a bill = finish it, settle for = accept less
+- LK emiten = laporan keuangan of a listed company. Red flag: profit up, operating cash flow negative
+
+- Keep Moving Forward.
