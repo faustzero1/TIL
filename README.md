@@ -7,7 +7,6 @@
 - Context switching: German feels fun, but IELTS is the priority (exam is closer, even if not that close).
 - I've got to revive The Engine ASAP
 - Tommorow: Wakeup at 03.45; 30 Push Ups; Wudhu; Tahajjud; Fajr at Masjid; 10k steps. 
-- Keep Moving Forward.
 
 ## 2026-12-09 
 - I need to optimize my circadian rythm
@@ -41,7 +40,6 @@
 - Stack both: same place + same time = no willpower needed to start
 - Formula: After [prayer], at [place], I do [one small task]
 - e.g. After Ashar, at my desk: 1 TIL commit
-- Keep Moving Forward.
 
 ## 2026-12-12
 - If I can **Breath** I can **Think**
@@ -57,7 +55,6 @@
 - Things like "Linux kernel" is endgame, not step one. Start with Alpine aports: my daily driver, real review, my niche
 - Freelance 2019–2022 is real experience. Frame it, don't hide it
 - Tomorrow: find 1 outdated package or newcomer issue in aports before Dzuhur
-- Keep Moving Forward.
 
 ## 2026-12-14
 ### Certs: proof vs paper
@@ -77,7 +74,6 @@
 - GitHub: warning at 50 MiB per file, hard block at 100 MiB, keep the repo under 1 GB
 - Codeberg: 750 MiB of git storage per account, not per repo. Over quota = every push blocked, even history rewrites. Clean up before hitting it
 - Simple rule: git for text, releases for binaries
-- Keep Moving Forward.
 
 ## 2026-12-15
 ### ssh-agent without systemd
@@ -120,7 +116,6 @@
 ### Minimum dose
 - Bad day = 1 Duolingo lesson + 1 IELTS cue card out loud. Never zero, no guilt
 - Book IELTS after 2 Sunday mocks in a row hit 7.5. Let the mock scores pick the date
-- Keep Moving Forward.
 
 ## 2026-12-16
 ### Podman on OpenRC: stale namespace
@@ -163,7 +158,6 @@
 - Filter: does it make me stronger, keep me running, or just feel good for 20 minutes?
 - 0% income tax countries only work if I actually live there. As an Indonesian tax resident my worldwide income gets taxed anyway. So target remote-first companies that pay in USD
 - In a lot of APAC the degree is the visa key (e.g. Japan's Engineer visa, Australia's no-degree route needs 8 yrs of experience)
-- Keep Moving Forward.
 
 ## 2026-12-17
 ### Proof for the 12-15 X11 thing
@@ -195,7 +189,6 @@
 ### Shipped
 - Published my original FaustZero.One design system as an AGPL repo, live on design.faustzero.one
 - Compared it to a stricter, cleaner version. Kept mine. It has more soul
-- Keep Moving Forward.
 
 ## 2026-12-18
 ### dmenu can't see inside a box
@@ -236,7 +229,6 @@
 ### Lore
 - Dune (1965) came before 40k (1987). The Navigators, the AI ban and the God Emperor all come from Dune
 - Warp = Immaterium. Same place, different names
-- Keep Moving Forward.
 
 ## 2026-12-19
 ### `su` gave me root with no password
@@ -280,7 +272,6 @@
 - Detox teas, alkaline water = grift
 - GMO safety = scientific consensus. Ultra-processed food is a different fight, don't bundle them
 - 3 questions for any claim: who profits? what's the evidence? is it selling something?
-- Keep Moving Forward.
 
 ## 2026-12-20
 ### Mister Download Manager on musl
@@ -324,7 +315,6 @@
 ### Remote IT, Dec 2026
 - Seniority matters more than the job title
 - Remote share of software job posts keeps shrinking (30.8% in Aug 2026)
-- Keep Moving Forward.
 
 ## 2026-12-21
 
@@ -431,9 +421,6 @@
 - Could document my actual experience using Alpine for Cloud/DevOps work: musl compatibility, OpenRC, BusyBox, rootless Podman, etc.
 - If I want people to discover faustzero.one through search engines or AI, I need more original technical notes that are worth referencing
 - Turn real problems I encounter into public documentation (?)
-
-Keep Moving Forward.
-
 
 Keep Moving Forward.
 
