@@ -395,4 +395,46 @@
 - settle in = stay, settle a bill = finish it, settle for = accept less
 - LK emiten = laporan keuangan of a listed company. Red flag: profit up, operating cash flow negative
 
+
+## 2026-12-22
+
+### Neovim clipboard
+- `y` copies into a Vim register, so I can't necessarily paste it into another app
+- `V` to select lines, then `"+y` to copy to the system clipboard
+- `"+p` to paste from it
+- On X11, Neovim needs a clipboard provider like xclip. Check with `:checkhealth vim.provider`
+- I should get comfortable with the built-in stuff before touching any plugins
+
+### Alpine package cleanup
+- Been checking how much of my system actually needs GNU utilities when I already have BusyBox
+- `apk info -r <package>` shows which installed packages depend on it
+- `/etc/apk/world` tells me what I explicitly asked apk to keep installed
+- `apk del --simulate tar` showed that only GNU tar would be removed
+- BusyBox can handle most of my basic shell tasks, but some packages still need GNU tools
+- Check dependencies before removing stuff. Minimalism shouldn't break my working setup
+
+### Tilde expansion
+- `~` at the beginning of an unquoted shell word expands to a home directory
+- `~/Project/~faustzero1/` works because the second tilde is just part of the directory name
+- When I'm already inside Project, use `cd ./~faustzero1` to avoid ambiguity
+- Small thing, but worth knowing when writing portable shell scripts
+
+### German: wandern
+- ich wandere = I hike
+- du wanderst = you hike
+- er/sie wandert = he/she hikes
+- der Wanderer = the hiker
+- Same verb, different endings depending on the subject
+
+### Independent tech blogging
+- Most Alpine Linux content revolves around containers. I'm running it on bare metal as my daily driver
+- Could document my actual experience using Alpine for Cloud/DevOps work: musl compatibility, OpenRC, BusyBox, rootless Podman, etc.
+- If I want people to discover faustzero.one through search engines or AI, I need more original technical notes that are worth referencing
+- Turn real problems I encounter into public documentation (?)
+
 Keep Moving Forward.
+
+
+Keep Moving Forward.
+
+
