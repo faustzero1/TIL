@@ -422,6 +422,40 @@
 - If I want people to discover faustzero.one through search engines or AI, I need more original technical notes that are worth referencing
 - Turn real problems I encounter into public documentation (?)
 
+## 2026-12-23
+
+### WiFi on Alpine, again
+- `wpa_cli` kept saying `Failed to connect`. Turns out wpa_supplicant needs a control interface for the CLI to talk to it
+- Fix: `ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=wheel` in `/etc/wpa_supplicant/wpa_supplicant.conf`, then restart the service
+- `wpa_cli list_networks` to see my saved networks, `select_network <id>` to switch
+- Alpine warned me about wpa_supplicant running as root. It'll default to a dedicated user in a future release
+
+### Linux hardening
+- Someone doesn't need root to wipe my entire `/home`. My own user already has enough permission
+- Disk encryption protects my data when the laptop is off, not when my session is unlocked
+- Backup that my daily user can delete = still vulnerable to anything running as that user
+- Need to test the restore too. Target: recover my entire `/home` in under 1 hour
+
+### RAG
+- RAG = Retrieval-Augmented Generation
+- Instead of training an LLM on my own data, retrieve the relevant stuff and feed it into the context when needed
+- Markdown + SQLite might be enough for a small knowledge base. Do I even need a vector DB yet (?)
+
+### Bug bounty
+- BAC = Broken Access Control. The server lets me access something my account shouldn't be allowed to
+- VDP = Vulnerability Disclosure Program. Valid reports don't necessarily get paid
+- PortSwigger Web Security Academy for hands-on web security labs
+- Still sticking with Cloud/DevOps as my main path. Bug bounty can wait (?)
+
+### SOC fundamentals
+- SIEM = collects and correlates security logs
+- EDR = detects and responds to threats on endpoints
+- IDS = detects suspicious traffic and alerts
+- IPS = can block suspicious traffic inline
+
+### daily.dev vs dev.to
+- daily.dev = find and read developer content
+- dev.to = publish articles and interact with other devs
+- My own site stays the canonical source
+
 Keep Moving Forward.
-
-
