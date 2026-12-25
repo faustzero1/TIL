@@ -1,5 +1,49 @@
 # TIL
 
+## 2026-12-25
+### dwm customization
+
+- `config.h` handles colors, fonts, tags, keybindings and window rules
+- changing behavior beyond what the config exposes requires modifying `dwm.c` itself
+- dwm configuration is compiled into the binary
+- keep the old configuration in a legacy branch instead of maintaining multiple copies of the same repo
+
+### AI and proof of concept
+
+- AI reduces the time needed to turn an idea into a working PoC
+- more time can be spent exploring and validating the idea instead of getting stuck on technical implementation
+- a working PoC still needs proper testing before becoming a production-ready product
+
+### Personal knowledge management
+
+- keeping my TIL separate from my personal website makes it easier to publish directly from the GitHub web interface
+- less friction = easier to stay consistent
+- not everything I learn needs to become a full blogpost
+
+## 2026-12-24
+### GitHub Mermaid vs SVG
+
+- Mermaid lets me write diagrams as text directly in Markdown
+- GitHub supports Mermaid natively, but I encountered rendering issues in the README preview
+- static SVG gives me full control over typography, colors and layout without relying on Mermaid rendering
+- Mermaid for quick documentation, SVG for custom branded diagrams
+
+### AI reasoning effort
+
+- model capability and reasoning effort are 2 different things
+- higher reasoning effort gives the model more computational budget to work through a problem
+- it doesn't mean the model has to think until a fixed deadline
+- high effort for complex engineering problems, low effort for rapid back-and-forth
+- waiting too long for AI to think is a momentum killer
+
+### RFC
+
+- RFC = Request for Comments
+- a series of documents describing internet protocols, standards, technical proposals and other technical information
+- not every RFC is an internet standard
+- RFC Editor handles the publication and archival of RFCs
+- https://www.rfc-editor.org/
+
 ## 2026-12-23
 ### WiFi on Alpine, again
 - `wpa_cli` kept saying `Failed to connect`. turns out wpa_supplicant needs a control interface for the CLI to talk to it
