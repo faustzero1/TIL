@@ -1,5 +1,63 @@
 # TIL
 
+## 2026-12-26
+### public web app abuse prevention
+
+- a web app doesn't necessarily need an authentication system to prevent abuse
+- rate limiting restricts how often a client can send requests
+- CAPTCHA helps mitigate automated spam
+- enforce input validation, payload size limits and request timeouts on the server side
+- AWS Budget alerts help detect unexpected spending but aren't a hard spending limit
+- consider the cost of abuse before exposing an endpoint to the public
+
+### atomic commits
+
+- one commit = one logical change
+- makes code review, debugging and reverting changes easier
+- especially useful when developing with AI assistance
+- review and understand each diff before committing instead of blindly accepting an entire generated codebase
+
+### bootstrap installer
+
+- a bootstrap script can automate the installation of packages, dotfiles and system configurations on a fresh Linux installation
+- idempotency means running the same script multiple times should leave the system in the same intended state
+- use POSIX shell for portability across different Unix-like environments
+- inspect remote scripts before executing them with `curl | sh`
+
+### AI prompt robustness
+
+- prompt robustness refers to how well a model handles ambiguous, incomplete or poorly structured prompts
+- in my experience, GPT-6.2 Sol is more forgiving of messy prompts than Claude Opus 5.6
+- a well-structured prompt with explicit constraints and acceptance criteria is still preferable for complex engineering tasks
+
+### AI skills and context bloat
+
+- loading multiple skills with overlapping instructions can introduce unnecessary context and conflicting rules
+- use the most relevant skill for the task
+- combine skills when they serve different purposes
+- more instructions don't necessarily translate to better output
+
+### interactive AI bootcamp
+
+- using AI to generate an on-demand interactive crash course
+- learn a concept, answer a question, get corrected, then apply it through a practical task
+- the learning material can adapt to my existing knowledge and understanding
+- personally this works better for my learning momentum than watching hours of video courses
+
+### NextWork
+
+- a project-based platform for learning cloud computing and DevOps
+- provides guided hands-on AWS projects with documentation
+- useful for discovering portfolio project ideas and practicing specific AWS services
+- https://nextwork.ai/
+
+### project parking
+
+- maintain a dedicated repository for project ideas that aren't currently being executed
+- document the problem, proposed solution, scope and implementation plan in Markdown
+- keep unvalidated ideas separate from active projects
+- revisit them when there's actual capacity to execute
+
 ## 2026-12-25
 ### dwm customization
 
