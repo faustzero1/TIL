@@ -1,5 +1,48 @@
 # TIL
 
+## 2026-12-27
+### Nix vs NixOS
+
+- Nix is a package manager that can run independently of NixOS
+- NixOS extends the Nix approach to system-wide configuration
+- system configurations can be version controlled, rebuilt and rolled back
+- GNU Guix follows a similar functional package management approach but uses Guile Scheme
+
+### Alpine Linux Backup Utility (LBU)
+
+- LBU = Local Backup Utility
+- Alpine's native mechanism for persisting configuration changes, particularly useful in diskless installations
+- `lbu status` shows configuration changes
+- `lbu commit` saves changes into an apkovl archive
+- LBU handles configuration persistence rather than full system snapshots
+
+### APK world
+
+- `/etc/apk/world` contains the explicitly requested packages and package constraints
+- APK resolves the dependencies automatically
+- the world file can serve as a minimal package manifest when reproducing an Alpine Linux installation
+- it doesn't lock every installed dependency to an exact version by default
+
+### declarative vs imperative configuration
+
+- declarative = describe the desired state of the system
+- imperative = describe the steps required to reach that state
+- Alpine Linux can adopt a hybrid approach using APK world, POSIX shell, Git, OpenRC and LBU
+- potentially useful for LayerZero1 without having to introduce another package manager
+
+### targeted regression testing
+
+- after fixing specific issues, retest the affected behavior against the original acceptance criteria
+- check related functionality for unintended regressions
+- avoid introducing unrelated changes during the verification phase
+
+### German e.V.
+
+- e.V. = eingetragener Verein (registered association)
+- a legal structure commonly used by German nonprofit and community organizations
+- examples in the FOSS ecosystem include suckless.org e.V. and Codeberg e.V.
+- being an e.V. doesn't automatically grant charitable or tax-exempt status
+
 ## 2026-12-26
 ### public web app abuse prevention
 
