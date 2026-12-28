@@ -1,5 +1,56 @@
 # TIL
 
+## 2026-12-28
+### APK dry run
+
+- `apk add --simulate <package>` shows the planned package installation without modifying the system
+- useful for inspecting transitive dependencies before installing software
+- my SXMO installation simulation pulled in 143 packages, including GNU coreutils
+- worth checking dependencies before adding software to a minimal Linux environment
+
+### minimal mobile Linux UI
+
+- a mobile Linux interface can be assembled from independent components
+- dwm for window management
+- dmenu for application launching
+- st for terminal emulation
+- svkbd for on-screen keyboard
+- lisgd for touchscreen gestures
+- Xephyr can be used to test an X11 environment inside an existing X11 session
+
+### dwm gaps
+
+- upstream dwm doesn't provide configurable window gaps by default
+- gaps can be implemented through patches or direct source modification
+- vanitygaps provides more granular control over inner and outer gaps
+
+### LLM ablation
+
+- ablation modifies certain components or representations within a model
+- abliteration attempts to reduce refusal behavior by removing or suppressing refusal-related directions
+- reduced refusal doesn't necessarily mean higher intelligence
+- abliteration can also affect the original model's capabilities
+
+### LLM API pricing
+
+- raw token count and weighted token consumption can be different
+- some API providers apply different multipliers depending on the model, input and output tokens
+- check the actual billing mechanism before comparing tokens per dollar between providers
+
+### LLM inference latency
+
+- TTFT (time to first token) measures how long it takes for the first output token to appear
+- TPS (tokens per second) measures generation throughput
+- end-to-end latency measures the total time required to complete a response
+- inference provider, reasoning effort and server load can affect response speed even when using the same model
+
+### AI tool selection
+
+- use the fastest model that can reliably handle the current task
+- higher intelligence has diminishing returns on simple tasks
+- researching alternative AI providers without an actual use case can turn into productive procrastination
+- benchmark tools against real workloads instead of hypothetical future needs
+
 ## 2026-12-27
 ### Nix vs NixOS
 
