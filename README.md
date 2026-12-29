@@ -1,5 +1,59 @@
 # TIL
 
+## 2026-12-29
+### Kubernetes
+
+- an open source container orchestration platform
+- automates container deployment, scaling, load balancing and recovery
+- the control plane manages the cluster while worker nodes run application workloads
+- Kubernetes continuously reconciles the actual state with the desired state
+- probably overkill for most of my current small personal projects
+
+### Talos Linux
+
+- a minimal immutable Linux OS specifically designed for Kubernetes
+- no traditional shell, SSH or package manager
+- system administration happens through an API using `talosctl`
+- uses declarative machine configuration
+- can run on bare metal, virtual machines and cloud infrastructure
+- https://docs.siderolabs.com/
+
+### general-purpose vs purpose-built OS
+
+- Alpine Linux is a minimal general-purpose Linux distribution
+- Talos Linux is a purpose-built Kubernetes OS
+- a smaller installation footprint doesn't necessarily make an OS better suited for a specific workload
+- Talos sacrifices general-purpose flexibility to reduce configuration drift and attack surface
+
+### SOC analyst tiers
+
+- L1 typically handles alert monitoring and initial triage
+- L2 handles deeper investigation and incident response
+- L3 typically handles advanced investigations, threat hunting and detection engineering
+- responsibilities and tier structures vary between organizations
+
+### hardware performance efficiency
+
+- performance per watt measures computational performance relative to power consumption
+- performance per rupiah measures computational performance relative to acquisition cost
+- newer hardware doesn't necessarily offer better performance per rupiah
+- consider the entire platform cost, upgrade path and actual workload instead of comparing CPU prices alone
+
+### AMD integrated graphics
+
+- Ryzen 9 7900 has integrated Radeon graphics despite having no G suffix
+- a dedicated GPU isn't mandatory for basic desktop usage
+- Ryzen 5 5600G and 5600GT both use Zen 3 with 6 cores, 12 threads and integrated graphics
+- 5600GT has a higher maximum boost clock (4.6 GHz vs 4.4 GHz) but a lower base clock
+
+### AI model classification
+
+- frontier refers to models near the leading edge of AI capabilities
+- flagship refers to a provider's premium or leading model offering
+- these terms don't have universally agreed technical thresholds
+- a newer mid-tier model can outperform an older flagship model
+- model selection should depend on the actual workload, latency and cost rather than branding alone
+
 ## 2026-12-28
 ### APK dry run
 
