@@ -1,5 +1,70 @@
 # TIL
 
+## 2026-12-30
+### application-level DNS troubleshooting
+
+- working system DNS resolution doesn't guarantee that every application can resolve domains
+- an application may implement its own DNS resolver instead of relying on the system resolver
+- test system-level and application-level DNS resolution separately to isolate the problem
+- encountered this issue while testing Blood Browser with my local router DNS
+
+### reproducible bug reports
+
+- include the environment, reproduction steps, expected behavior, actual behavior and diagnostic output
+- verify whether the issue has already been reported before submitting a new one
+- reported a DNS resolution issue to Blood Browser upstream
+- https://github.com/context-dot-dev/blood-browser/issues/1062
+
+### native compilation vs static linking
+
+- native compilation produces machine code for a target architecture
+- a native binary can still depend on shared libraries
+- static linking embeds the required library code into the executable
+- glibc compatibility and musl compatibility are separate concerns from CPU architecture
+- compiling to native code doesn't automatically make a binary compatible with Alpine Linux
+
+### Terraform
+
+- an Infrastructure as Code (IaC) tool for provisioning and managing infrastructure
+- uses declarative configuration to describe the desired infrastructure
+- `terraform plan` previews infrastructure changes
+- `terraform apply` executes the changes
+- Terraform state maps declared resources to actual infrastructure resources
+- Terraform primarily provisions infrastructure while Kubernetes orchestrates containerized workloads
+
+### Oasis Linux
+
+- a minimal Linux distribution with a fully statically linked base system
+- even its display server (velox) and web browser (NetSurf) are statically linked
+- static linking doesn't necessarily result in massive binaries
+- library selection, dependency size and application complexity also matter
+- https://github.com/oasislinux/oasis
+
+### KISS Linux
+
+- an independent source-based Linux distribution focused on simplicity
+- uses musl and BusyBox by default
+- its package manager is written in POSIX shell
+- compared to Alpine, KISS puts more responsibility for building and maintaining the system on the user
+- https://kisscommunity.org/
+
+### Blood programming language
+
+- a statically typed general-purpose language from the developers behind OpenCode
+- compiles to native machine code and WebAssembly
+- uses ownership-based memory management without a garbage collector
+- compiler host requirements and supported compilation targets are 2 different things
+- still in pre-alpha, interesting for experimentation but too early for production adoption
+- https://github.com/anomalyco/blood
+
+### SMTP identity and reverse DNS
+
+- A records resolve hostnames to IP addresses
+- PTR records resolve IP addresses back to hostnames
+- SMTP servers identify themselves through HELO or EHLO
+- PTR configuration is typically controlled by the IP address provider
+- configuring SPF, DKIM and DMARC alone doesn't guarantee a perfect email deliverability score
+
 ## 2026-12-29
 ### Kubernetes
 
