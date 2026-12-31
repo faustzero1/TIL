@@ -1,5 +1,56 @@
 # TIL
 
+## 2026-12-31
+### Hugging Face
+
+- basically GitHub for machine learning models and datasets
+- provides Git-based repositories for model weights, datasets and ML projects
+- model cards document capabilities, limitations, licensing and evaluation results where available
+- Spaces allows developers to host interactive ML demos
+- Inference Providers allows users to run supported models remotely without owning the required hardware
+- https://huggingface.co/
+
+### cloud gaming
+
+- the game runs on a remote server while my local device receives the video stream and sends input
+- bandwidth determines how much data can be transferred
+- latency determines how quickly data travels between endpoints
+- jitter measures variations in latency
+- packet loss can cause stuttering and degraded stream quality
+- having a 300 Mbps connection doesn't necessarily guarantee a good cloud gaming experience
+- test the connection directly against the cloud gaming server
+
+### CPU-specific software optimization
+
+- software can be compiled with optimizations targeting specific CPU instruction sets
+- x86-64-v2, x86-64-v3 and x86-64-v4 represent different instruction set requirements
+- CachyOS provides architecture-optimized packages and customized Linux kernels
+- optimized binaries may improve performance at the expense of compatibility with older hardware
+- actual performance improvements depend on the workload
+
+### AI output quality evaluation
+
+- evaluating AI-generated output requires explicit quality criteria
+- detecting common AI slop patterns is useful but doesn't guarantee good output
+- factual accuracy, functionality and relevance still need to be verified
+- a higher evaluation score means little if the scoring methodology itself is flawed
+
+### hydraulic ram pump
+
+- also known as a hydram pump
+- uses the energy of flowing water to pump a portion of that water to a higher elevation
+- operates through the water hammer effect, where a sudden change in water velocity generates a pressure surge
+- requires a continuous water source and sufficient elevation difference
+- doesn't require an electric motor
+- technically not a perpetual motion machine since flowing water provides the energy
+
+### certificate vs certification
+
+- a certificate of completion generally proves that someone completed a course or program
+- a professional certification typically validates knowledge or competency against defined assessment criteria
+- both can be listed on LinkedIn but don't necessarily carry the same industry recognition
+- evaluate the actual skills gained and employer recognition before spending time on another course
+
 ## 2026-12-30
 ### application-level DNS troubleshooting
 
