@@ -1,5 +1,71 @@
 # TIL
 
+## 2027-01-01
+### Cloudflare WARP on Alpine Linux
+
+- Cloudflare WARP can be used through WireGuard without installing the official WARP client
+- `wgcf` is an unofficial CLI that generates WireGuard profiles for WARP
+- `wg-quick` manages the WireGuard interface, routing and DNS configuration
+- the official WARP client also supports MASQUE as an alternative tunnel protocol
+- WireGuard and MASQUE configurations aren't interchangeable
+- https://github.com/ViRb3/wgcf
+
+### resolvconf
+
+- `/etc/resolv.conf` contains the system's DNS resolver configuration
+- multiple services modifying this file can cause configuration conflicts
+- encountered a `resolvconf: signature mismatch` error while setting up WARP on Alpine
+- `resolvconf -u` regenerates the resolver configuration
+- resolved the issue and got WARP working on my Alpine setup
+
+### GitHub issue lifecycle
+
+- an issue tracks a bug, feature request or other development task
+- a pull request proposes changes to the codebase
+- merging a linked PR into the default branch can automatically close its associated issue
+- accidentally closing an issue doesn't mean the underlying bug has been fixed
+- reproducible bug reports and upstream contributions can also serve as portfolio evidence
+
+### GPON, OLT and ONT
+
+- GPON = Gigabit Passive Optical Network
+- OLT = Optical Line Terminal, typically located on the provider's side
+- ONT = Optical Network Terminal, located on the customer's side
+- passive optical splitters distribute the fiber connection from an OLT to multiple ONTs
+- GPON refers to the network technology, while OLT and ONT refer to the equipment
+
+### Ethernet port flexibility
+
+- LAN and WAN describe the logical roles of network interfaces
+- an Ethernet port isn't inherently restricted to either role
+- software, switch architecture and hardware capabilities determine whether a port can be reassigned
+- installing alternative firmware requires compatibility with the device's SoC, bootloader and peripheral drivers
+
+### ChromiumOS architecture
+
+- separates system software from persistent user data
+- uses a read-only root filesystem and verified boot
+- maintains 2 root filesystem partitions for system updates
+- updates can be applied to the inactive partition while the current system remains running
+- the system can revert to the previous version if the update fails to boot
+- interesting architectural reference for building a lightweight and maintainable desktop OS
+
+### cross-platform application compatibility
+
+- Wine implements Windows API compatibility on Unix-like systems
+- Waydroid runs Android inside Linux containers
+- Darling aims to provide macOS application compatibility on Linux
+- these approaches don't necessarily require running a full virtual machine
+- application compatibility varies depending on the implementation
+
+### display brightness
+
+- nits measure display luminance in cd/m²
+- HBM (High Brightness Mode) typically activates under strong ambient lighting or specific display conditions
+- peak brightness is often measured over a limited screen area under specific conditions
+- advertised peak brightness doesn't necessarily represent sustained full-screen brightness
+- HBM is generally a more relevant metric for outdoor visibility
+
 ## 2026-12-31
 ### Hugging Face
 
