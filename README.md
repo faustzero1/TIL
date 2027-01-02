@@ -1,5 +1,63 @@
 # TIL
 
+## 2027-01-02
+### upstream contribution workflow
+
+- an open GitHub issue doesn't necessarily mean the problem still exists
+- check open PRs, merged PRs and recent commit history before working on an issue
+- reproduce the problem against the latest HEAD
+- confirm the expected behavior with the maintainer when the requirements are ambiguous
+- avoid spending hours implementing something that has already been fixed
+
+### Amazon DocumentDB change streams
+
+- Amazon DocumentDB is an AWS-managed document database with MongoDB compatibility
+- change streams allow applications to observe database changes as events
+- events can represent insert, update, replace and delete operations
+- `updateDescription` describes which document fields were modified or removed
+- `fullDocument` allows applications to retrieve the complete document when configured appropriately
+- MongoDB compatibility doesn't necessarily mean identical behavior across every feature
+
+### software patch workflow
+
+- audit the latest HEAD before making changes
+- keep each patch scoped to a specific problem
+- include regression tests to prevent previously fixed behavior from breaking
+- update the README when functionality or usage changes
+- verify functionality and visual appearance before committing
+- shipped and pushed P04 of my workout project using this workflow
+
+### speaker time alignment
+
+- sound travels at approximately 343 m/s in air at 20°C
+- equivalent to 34.3 cm per millisecond
+- delay in ms = distance difference in meters / 343 * 1000
+- every 1 meter of additional travel distance introduces roughly 2.9 ms of delay
+- delayed speaker systems can compensate for differences in sound arrival time
+- measure the actual acoustic distance rather than relying on a fixed golden ratio
+
+### speaker power vs coverage
+
+- wattage alone doesn't determine the ideal distance between speakers
+- speaker sensitivity, SPL, dispersion and listening distance also matter
+- doubling amplifier power theoretically increases SPL by approximately 3 dB under identical conditions
+- outdoor and large-room sound systems require coverage planning and time alignment
+
+### local vs cloud TTS
+
+- TTS = Text-to-Speech
+- cloud TTS depends on remote inference infrastructure
+- local TTS runs inference directly on the user's hardware
+- local TTS can provide offline functionality, better privacy and independence from API quotas
+- voice naturalness depends on the underlying model rather than whether it runs locally or remotely
+
+### repeating calendars
+
+- 1999 and 2027 share the same Gregorian calendar layout
+- both are common years with 365 days starting on Friday
+- 2 years share the same calendar layout when they have the same starting weekday and leap year status
+- movable holidays don't necessarily fall on the same dates
+
 ## 2027-01-01
 ### Cloudflare WARP on Alpine Linux
 
